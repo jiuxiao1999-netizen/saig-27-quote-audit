@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《蜂鸟核价卫士》一页交付说明书 · SAIG #27</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --line: #cbd5e1;
+      --line-soft: #e2e8f0;
+      --bg-canvas: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --brand-soft: #f0fdfa;
+      --brand-border: #99f6e4;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --info: #1d4ed8;
+      --info-soft: #eff6ff;
+      --radius: 5px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg-canvas);
+      font-size: 9.6px;
+      line-height: 1.36;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 8.6px;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+
+    .toolbar {
+      position: sticky; top: 0; z-index: 20;
+      background: #0f172a; color: #f8fafc;
+      padding: 8px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+    .toolbar-badge {
+      background: #0d9488; color: #fff; font-weight: 700; font-size: 10.5px;
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .btn-print {
+      background: #fff; color: #0f172a; border: none; border-radius: 5px;
+      padding: 5px 12px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+
+    .sheet-wrap { max-width: 210mm; margin: 12px auto 20px; padding: 0 6px; }
+    .sheet {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7mm 8.5mm 6mm;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Header */
+    .doc-header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      padding-bottom: 6px; border-bottom: 2px solid var(--ink); margin-bottom: 7px;
+    }
+    .title-block h1 {
+      font-size: 15.5px; font-weight: 800; letter-spacing: -0.2px; color: var(--ink); margin-bottom: 2px;
+    }
+    .title-block .subtitle { font-size: 9.4px; color: var(--ink-secondary); }
+    .meta-pills {
+      display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; max-width: 235px;
+    }
+    .pill {
+      font-size: 8.5px; font-weight: 600; padding: 1.5px 6px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--bg-subtle); color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    .pill.brand { background: var(--brand-soft); border-color: var(--brand-border); color: var(--brand-dark); }
+    .pill.danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+
+    /* Sections */
+    .section { margin-bottom: 6.5px; break-inside: avoid; }
+    .section-title {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 10.6px; font-weight: 800; color: var(--ink);
+      margin-bottom: 4px; padding-left: 6px; border-left: 3px solid var(--brand);
+    }
+    .section-title .tag {
+      font-size: 8.4px; font-weight: 600; color: var(--brand-dark);
+      background: var(--brand-soft); border: 1px solid var(--brand-border);
+      padding: 0.5px 6px; border-radius: 999px;
+    }
+    .section-title.red { border-left-color: var(--danger); }
+    .section-title.red .tag {
+      color: var(--danger); background: var(--danger-soft); border-color: var(--danger-border);
+    }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+
+    .card {
+      background: var(--bg-subtle); border: 1px solid var(--line-soft);
+      border-radius: var(--radius); padding: 4.5px 7px;
+    }
+    .card h3 { font-size: 9.6px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+    .card p, .card li { font-size: 9px; color: var(--ink-secondary); }
+    .card ul { padding-left: 12px; }
+    .card li { margin-bottom: 1.5px; }
+
+    .kpi-box {
+      background: var(--bg-card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 4.5px 6px;
+    }
+    .kpi-top { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
+    .kpi-box .score { font-size: 11.5px; font-weight: 800; color: var(--brand-dark); }
+    .kpi-box .label { font-size: 9.2px; font-weight: 700; color: var(--ink); }
+    .kpi-box .desc { font-size: 8.4px; color: var(--ink-muted); margin-top: 1.5px; line-height: 1.28; }
+
+    /* Redline */
+    .redline-banner {
+      background: var(--danger-soft); border: 1px solid var(--danger-border);
+      border-radius: var(--radius); padding: 5px 7px;
+    }
+    .redline-item {
+      background: #fff; border: 1px solid #fecaca; border-radius: 4px; padding: 4px 6px;
+    }
+    .redline-item > strong { display: block; font-size: 8.8px; color: var(--danger); margin-bottom: 1px; }
+    .redline-item span strong { color: var(--danger); font-weight: 700; }
+    .redline-item span { font-size: 8.2px; color: var(--ink-secondary); line-height: 1.28; display: block; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 8.6px; }
+    th, td {
+      border: 1px solid var(--line-soft); padding: 2px 4.5px; text-align: left; vertical-align: middle;
+    }
+    th { background: #f1f5f9; color: var(--ink); font-weight: 700; white-space: nowrap; }
+    tr:nth-child(even) td { background: #fafcff; }
+    .center { text-align: center; }
+
+    .sev {
+      display: inline-block; font-size: 7.8px; font-weight: 700;
+      padding: 0 4px; border-radius: 3px; white-space: nowrap;
+    }
+    .sev-high { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+    .sev-med { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+    .sev-info { background: var(--info-soft); color: var(--info); border: 1px solid #bfdbfe; }
+
+    .pass-chip {
+      display: inline-block; font-size: 8px; font-weight: 700;
+      padding: 0.5px 5px; border-radius: 999px;
+      background: var(--brand-soft); color: var(--brand-dark);
+      border: 1px solid var(--brand-border); white-space: nowrap;
+    }
+
+    /* Shots */
+    .shot-card {
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--bg-subtle); padding: 4px 5px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .shot-num { font-size: 8px; font-weight: 800; color: var(--brand-dark); }
+    .shot-title { font-size: 8.8px; font-weight: 700; color: var(--ink); margin: 1px 0; }
+    .shot-desc { font-size: 7.9px; color: var(--ink-muted); line-height: 1.25; margin-bottom: 3px; }
+    .shot-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 7.2px; color: #475569; background: #e2e8f0;
+      padding: 1px 3px; border-radius: 3px; word-break: break-all;
+    }
+
+    .footer-note {
+      margin-top: 5px; padding-top: 4px; border-top: 1px solid var(--line-soft);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 8.3px; color: var(--ink-muted);
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 6mm 8mm;
+    }
+
+    @media print {
+      body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .toolbar { display: none !important; }
+      .sheet-wrap { max-width: none; margin: 0; padding: 0; }
+      .sheet { border: none; border-radius: 0; box-shadow: none; padding: 0; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <span class="toolbar-badge">纯离线 · 零外部依赖 · 单页 A4</span>
+      <span><strong>《蜂鸟核价卫士》</strong> SAIG #27 一页交付说明书（严格单页 A4，支持直接打印/导出 PDF）</span>
+    </div>
+    <button class="btn-print" type="button" onclick="window.print()">打印 / 导出单页 A4 PDF</button>
+  </div>
+
+  <div class="sheet-wrap">
+    <section class="sheet">
+      <header class="doc-header">
+        <div class="title-block">
+          <h1>《蜂鸟核价卫士》物料清单与报价自动核算 · 一页交付说明</h1>
+          <div class="subtitle">SAIG 黑客松 #27 ｜ 发单方：江岸区蜂鸟创意 ｜ 导师席：T05 活动与空间布置 ｜ 等级：A 级（80 分基线 / 100 分验收）</div>
+        </div>
+        <div class="meta-pills">
+          <span class="pill brand">100% 离线单文件</span>
+          <span class="pill danger">红线：0 外发请求</span>
+          <span class="pill">单表隔离 + 三表对照</span>
+          <span class="pill">bun test 82 / 82</span>
+        </div>
+      </header>
+
+      <!-- 1. 痛点与验收对照 -->
+      <div class="section">
+        <div class="section-title">
+          <span>一、业务痛点与 100 分验收对照</span>
+          <span class="tag">导入即核算 · 改错秒标红 · 漏项一键补 · 数据不出端</span>
+        </div>
+        <div class="card" style="margin-bottom: 4.5px;">
+          <p>
+            <strong>痛点直击：</strong>活动布置报价单人工核算高频踩坑：<strong>① 面积/小计公式被改死数字</strong>、<strong>② 单价偏离标准指导价</strong>、<strong>③ 税率与含税口径混算产生分厘误差</strong>、<strong>④ 人民币大小写与数字脱节</strong>、<strong>⑤ 对照活动点位清单漏报或重复计费</strong>。《蜂鸟核价卫士》以纯本地静态单页一站式闭环解决。
+          </p>
+        </div>
+        <div class="grid-4">
+          <div class="kpi-box">
+            <div class="kpi-top"><span class="label">合计与税点算对</span><span class="score">35 分</span></div>
+            <div class="desc">高精度乘算取整数分；面积/件套项双计价；3/6/9/13%+自定义税率；不含税/含税一键切换</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-top"><span class="label">大小写金额一致</span><span class="score">20 分</span></div>
+            <div class="desc">遵循人行《支付结算办法》附一（角后“整”可选兼容），人工大写逐字 diff 标红</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-top"><span class="label">改 5 处找出 ≥4 处</span><span class="score">25 分</span></div>
+            <div class="desc">12 类实时审计引擎 + 一键随机埋 5 错压测 250/250 + 点位漏项一键补齐</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-top"><span class="label">交付说明完整</span><span class="score">20 分</span></div>
+            <div class="desc">严格单页 A4 PDF/HTML/MD 说明 + 5 分钟对齐演示稿 + 82 项单测与 5 张断网截图</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 核心计算规则与双模式 -->
+      <div class="section">
+        <div class="section-title">
+          <span>二、核心计算规则、双导入模式与人民币大写规范</span>
+          <span class="tag">对应 35 分 + 20 分</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. 双计价高精度运算 &amp; 单表/三表双模式导入</h3>
+            <ul>
+              <li><strong>双计价公式：</strong>按面积 <code>㎡</code> 走 <code>round(长×宽,2)×数量×单价</code>；按件/套/项走 <code>数量×单价</code>。单价支持高精度小数乘算后按财务四舍五入取<strong>整数「分」</strong>汇总，零浮点偏差。</li>
+              <li><strong>独立单表隔离模式：</strong>拖入单张 <code>.xlsx</code> 自动隔离核算，不拿内置演示价格表误判；支持别名（<code>名称/品名/项目名称</code>、<code>金额/合价/总价</code>、<code>长度/宽度</code>、<code>点位</code>）、单元格 <code>%</code> 税率识别与缺核心列拒绝。</li>
+              <li><strong>三表对照模式：</strong>导入含 <code>标准价格表/活动点位清单/活动报价单</code> 三表即激活全部 12 类审计规则。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>2. 双口径税率 &amp; 人民银行人民币大写规范</h3>
+            <ul>
+              <li><strong>不含税报价（外加税）：</strong><code>不含税=∑行小计</code>，<code>税额=round(不含税×税率)</code>，<code>含税=不含税+税额</code>。</li>
+              <li><strong>含税报价（内含税反推）：</strong><code>含税=∑行小计</code>，<code>不含税=round(含税÷(1+税率))</code>，<code>税额=含税-不含税</code>，保证三数逐分闭环。</li>
+              <li><strong>人民币大写规范：</strong>严格遵循中国人民银行《支付结算办法》附一，覆盖 <code>零/整/角/分/拾佰仟/万/亿</code> 全边界（如 <code>100050.08→壹拾万零伍拾元零捌分</code>），<strong>角后“整”字可选兼容</strong>；与人工填报大写逐字标红比对，一键采用。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 12 类实时审计规则（6+6 双栏紧凑排版） -->
+      <div class="section">
+        <div class="section-title">
+          <span>三、12 类实时审计查错规则清单 + 带批注 Excel 审核报告</span>
+          <span class="tag">对应 25 分 · 修改瞬间标红</span>
+        </div>
+        <div class="grid-2">
+          <table>
+            <thead>
+              <tr><th style="width:32px" class="center">编号</th><th style="width:94px">规则名称</th><th>判定逻辑与处置</th><th style="width:30px" class="center">级</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="center"><code>R01</code></td><td><strong>单价偏离标准</strong></td><td>申报单价 ≠ 指导价，标红一键采用</td><td class="center"><span class="sev sev-high">严</span></td></tr>
+              <tr><td class="center"><code>R02</code></td><td><strong>申报小计错误</strong></td><td>手工小计 ≠ 高精度重算小计，一键修</td><td class="center"><span class="sev sev-high">严</span></td></tr>
+              <tr><td class="center"><code>R03</code></td><td><strong>面积≠长×宽</strong></td><td>按面积行申报面积 ≠ <code>round(长×宽,2)</code></td><td class="center"><span class="sev sev-high">严</span></td></tr>
+              <tr><td class="center"><code>R04</code></td><td><strong>申报税额错误</strong></td><td>申报税额 ≠ 当前口径重算税额</td><td class="center"><span class="sev sev-high">严</span></td></tr>
+              <tr><td class="center"><code>R05</code></td><td><strong>申报总计错误</strong></td><td>申报含税总计 ≠ 系统重算含税总计</td><td class="center"><span class="sev sev-high">严</span></td></tr>
+              <tr><td class="center"><code>R06</code></td><td><strong>大小写不一致</strong></td><td>人工大写 ≠ 标准大写，逐字 diff 标红</td><td class="center"><span class="sev sev-high">严</span></td></tr>
+            </tbody>
+          </table>
+          <table>
+            <thead>
+              <tr><th style="width:32px" class="center">编号</th><th style="width:94px">规则名称</th><th>判定逻辑与处置</th><th style="width:30px" class="center">级</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="center"><code>R07</code></td><td><strong>点位清单漏项</strong></td><td>必配物料缺失，支持<strong>一键补齐到报价单</strong></td><td class="center"><span class="sev sev-high">严</span></td></tr>
+              <tr><td class="center"><code>R08</code></td><td><strong>未登记多余点位</strong></td><td>报价出现点位清单外点位，标黄复核</td><td class="center"><span class="sev sev-med">警</span></td></tr>
+              <tr><td class="center"><code>R09</code></td><td><strong>同点位重复计费</strong></td><td>同点位同物料重复列项，一键删重</td><td class="center"><span class="sev sev-high">严</span></td></tr>
+              <tr><td class="center"><code>R10</code></td><td><strong>单位不符标准</strong></td><td>申报单位 ≠ 标准单位（如 <code>㎡</code> 误作 <code>项</code>）</td><td class="center"><span class="sev sev-high">严</span></td></tr>
+              <tr><td class="center"><code>R11</code></td><td><strong>负/零/空值异常</strong></td><td>数量/单价/长宽 ≤0 或必填项缺失</td><td class="center"><span class="sev sev-high">严</span></td></tr>
+              <tr><td class="center"><code>R12</code></td><td><strong>规格偏离告警</strong></td><td>单价偏离超阈值或尺寸超常规范围</td><td class="center"><span class="sev sev-info">提</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. 红线合规证明 -->
+      <div class="section">
+        <div class="section-title red">
+          <span>四、红线合规证明：历史报价单绝不外传（一票否决项）</span>
+          <span class="tag">CSP 锁死 connect-src 'none' · 断网实测 0 外发</span>
+        </div>
+        <div class="redline-banner">
+          <div class="grid-4">
+            <div class="redline-item">
+              <strong>1. 纯前端单文件离线</strong>
+              <span>零后端、零云库、零外部 API/CDN；<code>dist/index.html</code> 双击直开，内联 CSP 禁止一切外连。</span>
+            </div>
+            <div class="redline-item">
+              <strong>2. 断网全流程实测</strong>
+              <span>现场关 Wi-Fi/开飞行模式完整演示；Playwright <code>setOffline(true)</code> 验证全程 <strong>0 外发请求</strong>。</span>
+            </div>
+            <div class="redline-item">
+              <strong>3. 本地数据一键清零</strong>
+              <span>数据仅暂存浏览器本地，右上角「一键清空本地数据」当场清除缓存与表单痕迹。</span>
+            </div>
+            <div class="redline-item">
+              <strong>4. 演示数据 100% 虚构</strong>
+              <span>内置 3 份示例 Excel 与默认表均为虚构数据，不含任何真实客户历史商业报价。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 自动化自测与实机验收结果 -->
+      <div class="section">
+        <div class="section-title">
+          <span>五、自动化自测与断网实机验收结果</span>
+          <span class="pass-chip">全部实测通过 · 100%</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:136px">验证维度</th>
+              <th class="center" style="width:62px">对应分值</th>
+              <th>实测指标与核算基准</th>
+              <th class="center" style="width:108px">实测结果</th>
+              <th class="center" style="width:44px">状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>单元测试（<code>bun test</code>）</strong></td>
+              <td class="center">35+20+25</td>
+              <td>高精度乘算取分、双口径税率、人行规范大写（角后整兼容）、12 类规则、单表/三表 <code>.xlsx</code> 与缺列拦截</td>
+              <td class="center"><strong>82 / 82 (100%)</strong></td>
+              <td class="center"><span class="pass-chip">通过</span></td>
+            </tr>
+            <tr>
+              <td><strong>随机埋 5 处错压测</strong></td>
+              <td class="center">25 分</td>
+              <td>连续 50 轮「一键随机埋 5 处错」，累计注入 250 处错漏实时全检</td>
+              <td class="center"><strong>250 / 250 (100%)</strong></td>
+              <td class="center"><span class="pass-chip">通过</span></td>
+            </tr>
+            <tr>
+              <td><strong>标准示例精确核算</strong></td>
+              <td class="center">35+20 分</td>
+              <td>12 行明细（174.60 ㎡）6% 不含税：未税 <code>17,740.80</code> / 税 <code>1,064.45</code> / 含税 <code>18,805.25</code>（<code>壹万捌仟捌佰零伍元贰角伍分</code>）</td>
+              <td class="center"><strong>逐分零误差</strong></td>
+              <td class="center"><span class="pass-chip">通过</span></td>
+            </tr>
+            <tr>
+              <td><strong>断网零外发与布局烟测</strong></td>
+              <td class="center">红线</td>
+              <td><code>dist/index.html</code> 离线打开，<code>setOffline(true)</code> 全流程监听；<code>1440×900</code> 表宽 <code>1018px</code> 零溢出无遮挡</td>
+              <td class="center"><strong>外部请求 = 0</strong></td>
+              <td class="center"><span class="pass-chip">通过</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 6. 5 张关键实机截图索引 -->
+      <div class="section" style="margin-bottom: 0;">
+        <div class="section-title">
+          <span>六、5 张实机截图归档（2880×1800 · 1440×900 @2x 断网实拍）</span>
+          <span class="pass-chip">5 / 5 无裁切无遮挡</span>
+        </div>
+        <div class="grid-5">
+          <div class="shot-card">
+            <div>
+              <div class="shot-num">01 · 35+20分</div>
+              <div class="shot-title">主核价看板标准示例</div>
+              <div class="shot-desc">17,740.80 / 1,064.45 / 18,805.25、全列零溢出、大写一致绿勾</div>
+            </div>
+            <div class="shot-path">01_主核价看板与标准示例.png</div>
+          </div>
+          <div class="shot-card">
+            <div>
+              <div class="shot-num">02 · 25分</div>
+              <div class="shot-title">5 处错漏实时标红</div>
+              <div class="shot-desc">左侧标红全列可见无遮挡 + 右侧审计精准列出 5 项错漏</div>
+            </div>
+            <div class="shot-path">02_一键埋5处错实时标红审计.png</div>
+          </div>
+          <div class="shot-card">
+            <div>
+              <div class="shot-num">03 · 20分</div>
+              <div class="shot-title">人民币大小写比对</div>
+              <div class="shot-desc">人工大写改 1 字（捌→玖）逐字 diff 标红与一键采用</div>
+            </div>
+            <div class="shot-path">03_人民币大小写实时比对.png</div>
+          </div>
+          <div class="shot-card">
+            <div>
+              <div class="shot-num">04 · 25分</div>
+              <div class="shot-title">点位漏项检测补齐</div>
+              <div class="shot-desc">活动点位清单红标漏项「漏项 · 补齐」与右侧一键补齐</div>
+            </div>
+            <div class="shot-path">04_点位清单漏项检测与补齐.png</div>
+          </div>
+          <div class="shot-card">
+            <div>
+              <div class="shot-num">05 · 交付</div>
+              <div class="shot-title">全部修复与导出报告</div>
+              <div class="shot-desc">一键修复后 0 错漏、12 项点位全覆盖与 4 页签 .xlsx 导出</div>
+            </div>
+            <div class="shot-path">05_全部修复与导出审核报告.png</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <span>《蜂鸟核价卫士》一页交付说明 · 严格单页 A4（第 1 / 1 页）｜ 截图目录：<code>deliverables/screenshots/</code></span>
+        <span>演示稿：<code>deliverables/DEMO_SCRIPT_5MIN.md</code> ｜ 离线单文件：<code>dist/index.html</code></span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

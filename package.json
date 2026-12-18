@@ -1,0 +1,17 @@
+{
+  "name": "order-27-quote-audit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun scripts/build.mjs",
+    "dev": "bun run build && python3 -m http.server 5173 --bind 127.0.0.1 --directory dist",
+    "samples": "bun scripts/generate_samples.mjs"
+  },
+  "dependencies": {
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "xlsx-js-style": "^1.2.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

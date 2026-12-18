@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>蜂鸟核价卫士 · 活动物料报价自动核算与离线审计</title>
+<link rel="icon" href="data:,"><style>/*style*/</style>
+<body>
+<header><div class="brand"><svg viewBox="0 0 44 44" width="42" height="42"><rect width="44" height="44" rx="13" fill="#066553"/><path fill="#fff" d="M5 9l18 6 5 7-13-3zm6 12 14 3-7 3zm10 7 9-12 10-1-7 4-5 10-11 7z"/><path fill="#a5efae" d="M7 13l10 7-6-1z"/></svg><h1>蜂鸟核价卫士 <small>· 活动物料报价自动核算与离线审计</small></h1></div>
+<span class="badge">●　纯本地离线引擎 · 零网络上传 · 历史报价单绝不外传</span>
+<button id="clear">一键清空本地数据</button></header>
+<main>
+<section class="top"><h2>核算概览</h2><span id="status"></span><div class="fill"></div>
+<div class="group"><button id="net">不含税报价</button><button id="gross">含税报价</button></div>
+<label>税率 <select id="rate"><option value="3">3%</option><option value="6">6%</option><option value="9">9%</option><option value="13">13%</option><option value="custom">自定义</option></select></label>
+<label id="custom"><input id="percent" aria-label="自定义税率" inputmode="decimal"> %</label></section>
+<div id="cards"></div>
+<section class="compare box"><div><label>系统核算大写金额</label><strong id="upperSys"></strong></div><div><label for="upper">报价单人工填报大写金额</label><input id="upper" maxlength="128" autocomplete="off" spellcheck="false"><div id="diff"></div></div><span id="match"></span><button id="adopt">一键采用系统大写</button></section>
+<section class="tools"><button id="undo">↶ 撤销</button><button id="load">加载标准正确示例</button><button id="inject">⚄　 一键随机埋 5 处错</button>
+<details><summary>下载示例 Excel ﹀</summary><div id="samples"></div></details>
+<div class="fill"></div><input type="file" id="file" hidden accept=".xlsx"><button id="upload">↑　导入 Excel (.xlsx)</button><button class="primary" id="export">↓　导出审核报告 (.xlsx)</button></section>
+<div class="layout">
+<section class="box workspace"><nav><div id="tabs"></div><button id="add">＋ 新增一行</button></nav>
+<div id="grid"></div><section class="hint">支持拖入 .xlsx　·　单表独立核算，三表对照标准与点位　·　金额单位为元，差额 = 申报 − 核算</section></section>
+<aside class="box"><nav><h2>实时审计 <b id="count"></b></h2><button id="fix">全部一键修复</button></nav><div id="panel"></div></aside></div>
+<footer>蜂鸟核价卫士　/　示例数据均为虚构演示数据<span>仅保存在本机浏览器　·　离线可用</span></footer>
+</main><div id="toast" role="status"></div><div id="drop">松开鼠标，导入本地 Excel</div>
+<script>/*script*/</script></body></html>
