@@ -4,7 +4,7 @@
 > **验收成绩**：**T05 现场验收 70 分（三档，二血已入账）** ｜ 自动化单测 **82/82 全绿** ｜ 50 轮随机埋错检出 **250/250（100%）**
 > **隐私红线**：全链路纯本地浏览器内存计算，**零上传、零外部网络请求、断网即用**，支持一键清空所有暂存数据。
 
-[一页交付说明 PDF](deliverables/SAIG_27_一页交付说明.pdf) · [5 分钟演示稿](deliverables/DEMO_SCRIPT_5MIN.md) · [版本记录 CHANGELOG](CHANGELOG.md) · [Releases 下载](https://github.com/jiuxiao1999-netizen/saig-27-quote-audit/releases)
+[公网 HTTPS 在线即开](https://quote.wcy0926lzy.com) · [一页交付说明 PDF](deliverables/SAIG_27_一页交付说明.pdf) · [5 分钟演示稿](deliverables/DEMO_SCRIPT_5MIN.md) · [版本记录 CHANGELOG](CHANGELOG.md) · [Releases 下载](https://github.com/jiuxiao1999-netizen/saig-27-quote-audit/releases)
 
 ---
 
@@ -20,7 +20,12 @@
 
 ---
 
-## 二、快速上手（双击即用）
+## 二、快速上手（公网直开 / 离线双击）
+
+### 方式 1：公网 HTTPS 在线即开（免下载）
+- **在线地址**：**https://quote.wcy0926lzy.com**（纯前端静态页面，所有报价计算与错漏审计均在你的本地浏览器内存完成，**零上传、零后端存储**）。
+
+### 方式 2：纯离线本地双击即用
 
 1. 克隆本仓库，或前往 [Releases](https://github.com/jiuxiao1999-netizen/saig-27-quote-audit/releases/latest) 下载最新交付 ZIP 解压。
 2. 直接双击打开 `dist/index.html`，无需安装任何运行环境，即可在 Chrome / Edge / Safari 离线运行。

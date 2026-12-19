@@ -2,6 +2,10 @@
 
 All notable changes to **SAIG #27 · 蜂鸟核价卫士** are documented in this file.
 
+## [v1.0.2] - 2026-12-19
+### Added
+- 正式上线免下载公网 HTTPS 入口 `https://quote.wcy0926lzy.com`（纯静态托管，核价数据仍 100% 留在本地浏览器内存、零上传）。
+
 ## [v1.0.1] - 2026-12-19
 ### Documentation & Release Management
 - 标准化 `README.md`：首页嵌入 4 张核心截图、补充项目目录树导航与验收实测数据。
