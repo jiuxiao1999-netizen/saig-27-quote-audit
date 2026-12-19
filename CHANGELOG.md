@@ -2,6 +2,11 @@
 
 All notable changes to **SAIG #27 · 蜂鸟核价卫士** are documented in this file.
 
+## [v1.1.0] - 2026-12-19
+### Added
+- **明暗主题切换**：新增浅色 / 深色主题一键切换按钮与 `localStorage` 偏好持久化，适配电脑端与手机端并严守页面 CSP 策略。
+- **README 模型来源与引用链接**：补全研发阶段与运行阶段全部 AI 模型及核心开源组件的官方来源链接。
+
 ## [v1.0.2] - 2026-12-19
 ### Added
 - 正式上线免下载公网 HTTPS 入口 `https://quote.wcy0926lzy.com`（纯静态托管，核价数据仍 100% 留在本地浏览器内存、零上传）。

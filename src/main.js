@@ -2,6 +2,20 @@ import {AREA,EACH,cents,audit,titles,money,fixAll,sync,validRate} from './core/e
 import {demo,inject,blank,names} from './core/demo.js'
 import {columns,parse,report,workbook} from './core/excel.js'
 const $=id=>document.getElementById(id)
+const themeKey='saig27_theme'
+const themeButton=$('theme-toggle')
+function applyTheme(theme){
+ document.documentElement.dataset.theme=theme
+ themeButton.textContent=theme==='dark'?'切换至浅色':'切换至深色'
+}
+let initialTheme='light'
+try{if(localStorage.getItem(themeKey)==='dark')initialTheme='dark'}catch{}
+applyTheme(initialTheme)
+themeButton.onclick=()=>{
+ const next=document.documentElement.dataset.theme==='dark'?'light':'dark'
+ applyTheme(next)
+ try{localStorage.setItem(themeKey,next)}catch{notify('浏览器存储不可用，主题仅本次生效')}
+}
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
 const fmt=n=>money(n).replace(/\B(?=(\d{3})+\.)/g,',')
 const KEY='蜂鸟核价卫士-v1'
@@ -154,7 +168,7 @@ function locate(e){
  }
  el.scrollIntoView({block:'center',inline:'center'})
  el.focus({preventScroll:true})
- el.closest('tr,article,.compare').animate([{background:'#ffd6bb'},{}],1200)
+ el.closest('tr,article,.compare').animate([{background:'var(--highlight)'},{}],1200)
 }
 document.addEventListener('click',ev=>{
  const btn=ev.target.closest('button,[data-go]')

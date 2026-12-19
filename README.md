@@ -80,6 +80,15 @@ saig-27-quote-audit/
 
 - **0% 云端大模型（100% 纯本地离线确定性算法）**：所有报价核算、大写转换、12 类规则审计与 Excel 生成均在浏览器本地完成，断网可用，绝不外传客户报价数据。
 
+
+### 3. 模型与核心组件官方来源及引用链接
+
+| 模型 / 组件 | 角色 | 官方来源与文档链接 |
+| :--- | :--- | :--- |
+| **OpenAI Codex** | 研发阶段整数分核价引擎、12 类查错与独审整改 | https://openai.com/codex/ |
+| **Google Gemini / Antigravity** | 研发阶段任务编排、交付文档与断网截图验收 | https://ai.google.dev/gemini-api/docs |
+| **SheetJS** | 浏览器本地 Excel（`.xlsx`）读写与四表报告导出 | https://sheetjs.com/ |
+| **Bun** | 单文件构建与 82 项自动化单元测试运行时 | https://bun.sh/ |
 ---
 
 ## 六、本地开发、测试与 Git 版本管理
